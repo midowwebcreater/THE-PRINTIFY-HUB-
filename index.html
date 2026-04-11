@@ -44,9 +44,8 @@ nav{
   align-items:center;
   padding:15px 0;
 }
-.logo{
-  height:42px;
-}
+.logo{height:42px;}
+
 .nav-btn{
   background:linear-gradient(135deg,#d4af37,#f5d97a);
   color:black;
@@ -66,6 +65,7 @@ nav{
   padding-top:120px;
   position:relative;
 }
+
 .hero::before{
   content:"";
   position:absolute;
@@ -74,6 +74,7 @@ nav{
   opacity:0.25;
   z-index:-1;
 }
+
 .hero::after{
   content:"";
   position:absolute;
@@ -81,17 +82,20 @@ nav{
   background:linear-gradient(to bottom,rgba(0,0,0,0.7),#050507);
   z-index:-1;
 }
+
 .hero h1{
   font-size:52px;
   background:linear-gradient(to right,#fff,#d4af37);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
+
 .hero p{
   color:var(--muted);
   margin:20px 0;
   font-size:18px;
 }
+
 .btn{
   padding:14px 36px;
   border-radius:40px;
@@ -105,35 +109,50 @@ nav{
 .section{
   padding:100px 0;
 }
+
 h2{
   text-align:center;
-  margin-bottom:40px;
+  margin-bottom:50px;
+  font-size:30px;
 }
 
 /* GRID */
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
   gap:25px;
 }
 
 /* CARD */
 .card{
   background:var(--card);
-  padding:20px;
+  padding:25px;
   border-radius:18px;
   text-align:center;
-  transition:0.3s;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.4s;
 }
+
 .card:hover{
-  transform:translateY(-8px);
+  transform:translateY(-10px);
+  box-shadow:0 0 25px rgba(212,175,55,0.2);
 }
-.card img{
-  width:100%;
-  height:200px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-bottom:15px;
+
+.icon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(60px);
+  transition:all 0.8s cubic-bezier(0.25,1,0.5,1);
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
 }
 
 /* CTA */
@@ -175,66 +194,77 @@ h2{
 <!-- HERO -->
 <section class="hero">
 <div class="container">
-<h1>Premium Custom Gifts That Feel Special</h1>
-<p>The Printify Hub creates personalized gifts, custom printing & premium decor for every occasion.</p>
+<h1>Premium Custom Gifts That Feel Luxury</h1>
+<p>The Printify Hub creates personalized gifts, custom printing & premium decor.</p>
+
+<p style="margin-top:10px;font-size:14px;color:#aaa;">
+✔ Trusted by 500+ Customers &nbsp; ✔ Fast Delivery &nbsp; ✔ Premium Quality
+</p>
+
 <a href="https://wa.me/917666809275?text=Hi%20I%20want%20to%20order" class="btn">Start Order</a>
 </div>
 </section>
 
-<!-- WHAT WE DO -->
+<!-- SERVICES -->
 <section class="section">
 <div class="container">
-<h2>What We Do</h2>
-<div class="grid">
-
-<div class="card">
-<h3>🎁 Personalized Gifts</h3>
-<p>Custom gifts for birthdays, couples & memories.</p>
-</div>
-
-<div class="card">
-<h3>🛍️ Custom Printing</h3>
-<p>T-shirts, mugs, bags & daily-use products.</p>
-</div>
-
-<div class="card">
-<h3>💎 Premium Decor</h3>
-<p>Neon signs, frames & luxury personalized items.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- BEST SELLERS -->
-<section class="section">
-<div class="container">
-<h2>🔥 Best Sellers</h2>
+<h2>Our Services</h2>
 
 <div class="grid">
 
-<div class="card"><img src="https://images.unsplash.com/photo-1585386959984-a4155228e87b"><h3>Mug ₹299</h3></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"><h3>Phone Cover ₹399</h3></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1616628182506-8d6b4a1a9e42"><h3>Cushion ₹499</h3></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1520975922203-bc9f9c7bdfd3"><h3>T-Shirt ₹499</h3></div>
+<div class="card reveal"><div class="icon">🎁</div>Personalized Gifts</div>
+<div class="card reveal"><div class="icon">👕</div>Custom T-Shirts</div>
+<div class="card reveal"><div class="icon">☕</div>Custom Mugs</div>
+<div class="card reveal"><div class="icon">📱</div>Phone Covers</div>
+<div class="card reveal"><div class="icon">🪑</div>Cushions</div>
+<div class="card reveal"><div class="icon">💼</div>Wallets</div>
+<div class="card reveal"><div class="icon">🖼️</div>Frames</div>
+<div class="card reveal"><div class="icon">💡</div>Neon Signs</div>
 
 </div>
 
 </div>
 </section>
 
-<!-- WHY US -->
+<!-- HOW IT WORKS -->
 <section class="section">
 <div class="container">
-<h2>Why Choose Us</h2>
+<h2>How It Works</h2>
 
 <div class="grid">
-<div class="card">🔥 500+ Orders Delivered</div>
-<div class="card">⚡ Fast Delivery</div>
-<div class="card">💎 Premium Quality</div>
-<div class="card">💬 Direct WhatsApp Support</div>
+
+<div class="card reveal"><div class="icon">📩</div>Send your design</div>
+<div class="card reveal"><div class="icon">🎨</div>We customize</div>
+<div class="card reveal"><div class="icon">🚚</div>We deliver</div>
+
 </div>
 
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+<div class="container">
+<h2>Customer Reviews</h2>
+
+<div class="grid">
+
+<div class="card reveal">⭐️⭐️⭐️⭐️⭐️<br>Quality ekdum mast hai</div>
+<div class="card reveal">⭐️⭐️⭐️⭐️⭐️<br>Fast delivery & best service</div>
+<div class="card reveal">⭐️⭐️⭐️⭐️⭐️<br>Highly recommended</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section">
+<div class="container">
+<div class="card reveal">
+💯 Satisfaction Guarantee<br>
+We fix or replace if you're not satisfied.
+</div>
 </div>
 </section>
 
@@ -247,8 +277,19 @@ h2{
 <a href="https://wa.me/917666809275" class="float">Chat</a>
 
 <footer style="text-align:center;padding:30px;color:#888;">
-© 2026 The Printify Hub — Custom Gifting & Printing
+© 2026 The Printify Hub
 </footer>
 
+<script>
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-100){
+      el.classList.add('active');
+    }
+  });
+});
+</script>
+
 </body>
-</html>
+  </html>
