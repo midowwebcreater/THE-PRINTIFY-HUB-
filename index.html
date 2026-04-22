@@ -13,7 +13,7 @@
   --card:rgba(255,255,255,0.05);
   --accent:#d4af37;
   --text:#ffffff;
-  --muted:#8a8a8a;
+  --muted:#aaaaaa;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
@@ -35,8 +35,7 @@ nav{
   position:fixed;
   width:100%;
   backdrop-filter:blur(20px);
-  background:rgba(0,0,0,0.6);
-  border-bottom:1px solid rgba(255,255,255,0.05);
+  background:rgba(0,0,0,0.5);
   z-index:1000;
 }
 .nav-wrap{
@@ -45,10 +44,7 @@ nav{
   align-items:center;
   padding:15px 0;
 }
-.logo{
-  height:42px;
-  filter:drop-shadow(0 0 10px rgba(212,175,55,0.4));
-}
+.logo{height:42px;}
 
 .nav-btn{
   background:linear-gradient(135deg,#d4af37,#f5d97a);
@@ -75,21 +71,20 @@ nav{
   position:absolute;
   inset:0;
   background:url('banner.jpg') center/cover no-repeat;
-  opacity:0.25;
-  z-index:-1;
+  filter:brightness(0.85);
+  z-index:-2;
 }
 
 .hero::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(to bottom,rgba(0,0,0,0.7),#050507);
+  background:linear-gradient(to bottom,rgba(0,0,0,0.3),rgba(0,0,0,0.6));
   z-index:-1;
 }
 
 .hero h1{
-  font-size:54px;
-  line-height:1.2;
+  font-size:52px;
   background:linear-gradient(to right,#fff,#d4af37);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -98,7 +93,6 @@ nav{
 .hero p{
   color:var(--muted);
   margin:20px 0;
-  font-size:18px;
 }
 
 .btn{
@@ -108,75 +102,34 @@ nav{
   color:black;
   text-decoration:none;
   font-weight:600;
-  box-shadow:0 0 20px rgba(212,175,55,0.3);
 }
 
 /* SECTION */
-.section{
-  padding:100px 0;
-}
-
-h2{
-  text-align:center;
-  margin-bottom:50px;
-  font-size:30px;
-}
+.section{padding:90px 0;}
+h2{text-align:center;margin-bottom:40px;}
 
 /* GRID */
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:25px;
+  gap:20px;
 }
 
 /* CARD */
 .card{
   background:var(--card);
-  padding:25px;
-  border-radius:18px;
+  padding:20px;
+  border-radius:15px;
   text-align:center;
-  backdrop-filter:blur(12px);
+  backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,0.05);
-  transition:0.4s;
 }
 
-.card:hover{
-  transform:translateY(-10px);
-  box-shadow:0 0 25px rgba(212,175,55,0.2);
-}
-
-.icon{
-  font-size:38px;
-  margin-bottom:12px;
-}
-
-/* REVEAL */
-.reveal{
-  opacity:0;
-  transform:translateY(60px);
-  transition:all 0.8s cubic-bezier(0.25,1,0.5,1);
-}
-.reveal.active{
-  opacity:1;
-  transform:translateY(0);
-}
+.icon{font-size:32px;margin-bottom:10px;}
 
 /* CTA */
-.cta{
-  text-align:center;
-  padding:100px 20px;
-}
+.cta{text-align:center;padding:80px 20px;}
 
-/* POLICY */
-.policy{
-  background:rgba(255,255,255,0.03);
-  padding:40px;
-  border-radius:15px;
-  line-height:1.7;
-  color:#ccc;
-}
-
-/* FLOAT */
 .float{
   position:fixed;
   bottom:20px;
@@ -186,6 +139,15 @@ h2{
   border-radius:50px;
   color:white;
   text-decoration:none;
+}
+
+/* POLICY */
+.policy{
+  background:rgba(255,255,255,0.03);
+  padding:30px;
+  border-radius:10px;
+  color:#ccc;
+  line-height:1.7;
 }
 
 /* MOBILE */
@@ -209,14 +171,21 @@ h2{
 <!-- HERO -->
 <section class="hero">
 <div class="container">
-<h1>Premium Custom Gifts That Feel Luxury</h1>
-<p>The Printify Hub creates personalized gifts, custom printing & premium decor.</p>
+<h1>Premium Custom Gifts That Feel Special</h1>
+<p>Personalized gifting, custom printing & premium decor.</p>
+<p style="font-size:14px;color:#aaa;">✔ Trusted | ✔ Fast Delivery | ✔ Quality Products</p>
+<a href="https://wa.me/917666809275" class="btn">Start Order</a>
+</div>
+</section>
 
-<p style="font-size:14px;color:#aaa;">
-✔ Trusted by 500+ Customers &nbsp; ✔ Fast Delivery &nbsp; ✔ Premium Quality
-</p>
-
-<a href="https://wa.me/917666809275?text=Hi%20I%20want%20to%20order" class="btn">Start Order</a>
+<!-- ABOUT -->
+<section class="section">
+<div class="container">
+<h2>About The Printify Hub</h2>
+<div class="card" style="text-align:left;">
+We create premium custom gifts and printing solutions for birthdays, couples, and brands.
+From mugs to neon signs, we turn your ideas into real products.
+</div>
 </div>
 </section>
 
@@ -224,32 +193,14 @@ h2{
 <section class="section">
 <div class="container">
 <h2>Our Services</h2>
-
 <div class="grid">
-<div class="card reveal"><div class="icon">🎁</div>Personalized Gifts</div>
-<div class="card reveal"><div class="icon">👕</div>Custom T-Shirts</div>
-<div class="card reveal"><div class="icon">☕</div>Custom Mugs</div>
-<div class="card reveal"><div class="icon">📱</div>Phone Covers</div>
-<div class="card reveal"><div class="icon">🪑</div>Cushions</div>
-<div class="card reveal"><div class="icon">💼</div>Wallets</div>
-<div class="card reveal"><div class="icon">🖼️</div>Frames</div>
-<div class="card reveal"><div class="icon">💡</div>Neon Signs</div>
+<div class="card"><div class="icon">🎁</div>Personalized Gifts</div>
+<div class="card"><div class="icon">👕</div>T-Shirts</div>
+<div class="card"><div class="icon">☕</div>Mugs</div>
+<div class="card"><div class="icon">📱</div>Phone Covers</div>
+<div class="card"><div class="icon">💡</div>Neon Signs</div>
+<div class="card"><div class="icon">🪔</div>Custom Lamp</div>
 </div>
-
-</div>
-</section>
-
-<!-- LAMP / PREMIUM -->
-<section class="section">
-<div class="container">
-<h2>Premium Decor</h2>
-
-<div class="grid">
-<div class="card reveal"><div class="icon">🪔</div>Custom Lamp<br><span style="color:#d4af37;">₹899+</span></div>
-<div class="card reveal"><div class="icon">💡</div>Neon Sign<br><span style="color:#d4af37;">₹5800+</span></div>
-<div class="card reveal"><div class="icon">🖼️</div>Acrylic Frame<br><span style="color:#d4af37;">₹750+</span></div>
-</div>
-
 </div>
 </section>
 
@@ -257,13 +208,11 @@ h2{
 <section class="section">
 <div class="container">
 <h2>How It Works</h2>
-
 <div class="grid">
-<div class="card reveal"><div class="icon">📩</div>Send your design</div>
-<div class="card reveal"><div class="icon">🎨</div>We customize</div>
-<div class="card reveal"><div class="icon">🚚</div>We deliver</div>
+<div class="card"><div class="icon">📩</div>Send Design</div>
+<div class="card"><div class="icon">🎨</div>Customize</div>
+<div class="card"><div class="icon">🚚</div>Delivery</div>
 </div>
-
 </div>
 </section>
 
@@ -271,22 +220,22 @@ h2{
 <section class="section">
 <div class="container">
 <h2>Customer Reviews</h2>
-
 <div class="grid">
-<div class="card reveal">⭐️⭐️⭐️⭐️⭐️ Quality ekdum mast hai</div>
-<div class="card reveal">⭐️⭐️⭐️⭐️⭐️ Fast delivery</div>
-<div class="card reveal">⭐️⭐️⭐️⭐️⭐️ Highly recommended</div>
+<div class="card">⭐️⭐️⭐️⭐️⭐️ Mug quality bahut achi thi</div>
+<div class="card">⭐️⭐️⭐️⭐️⭐️ Delivery fast thi</div>
+<div class="card">⭐️⭐️⭐️⭐️⭐️ Best custom gifts</div>
 </div>
-
 </div>
 </section>
 
-<!-- GUARANTEE -->
+<!-- CONTACT -->
 <section class="section">
 <div class="container">
-<div class="card reveal">
-💯 Satisfaction Guarantee<br>
-We fix or replace if you're not satisfied.
+<h2>Contact Us</h2>
+<div class="card">
+📍 India<br><br>
+📞 +91 7666809275<br><br>
+⏰ 10AM – 8PM
 </div>
 </div>
 </section>
@@ -294,26 +243,20 @@ We fix or replace if you're not satisfied.
 <!-- CTA -->
 <section class="cta">
 <h2>Start Your Order Today</h2>
-<a href="https://wa.me/917666809275?text=Hi%20I%20want%20to%20order" class="btn">WhatsApp Now</a>
+<a href="https://wa.me/917666809275" class="btn">WhatsApp Now</a>
+<p style="font-size:13px;color:#aaa;">🔒 Secure Order | Trusted Service</p>
 </section>
 
 <!-- POLICY -->
 <section class="section">
 <div class="container">
 <h2>Replacement / Refund Policy</h2>
-
 <div class="policy">
 We offer replacement or refund only for damaged, defective, or wrong products delivered by us.<br><br>
-
-Please contact us within 48 hours of delivery with product photos, videos, and order details. Kindly send clear photos or videos of the defective product received for verification and support.<br><br>
-
-For customized products, if the customer provides the design, image, text, or logo, we are not responsible for dislike of design, color choice, or personal preference after printing.<br><br>
-
-No return, refund, or replacement will be accepted for approved custom designs unless there is a printing mistake from our side.<br><br>
-
-Thank you for shopping with us!
+Contact within 48 hours with photos/videos.<br><br>
+No refund for design preference issues.<br><br>
+Only replacement if printing mistake from our side.
 </div>
-
 </div>
 </section>
 
@@ -323,16 +266,5 @@ Thank you for shopping with us!
 © 2026 The Printify Hub
 </footer>
 
-<script>
-const reveals=document.querySelectorAll('.reveal');
-window.addEventListener('scroll',()=>{
-  reveals.forEach(el=>{
-    if(el.getBoundingClientRect().top < window.innerHeight-100){
-      el.classList.add('active');
-    }
-  });
-});
-</script>
-
 </body>
-                                                                                                                                                                                            </html>
+  </html>
